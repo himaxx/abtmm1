@@ -4,25 +4,25 @@ import { Link } from 'react-router-dom';
 
 const Humsafar: React.FC = () => {
     const challenges = [
-        { title: "अनपेक्षित तनाव", label: "Tension", icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z", color: "from-amber-500 to-orange-600" },
-        { title: "संवादहीनता", label: "No Talk", icon: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z", color: "from-blue-500 to-indigo-600" },
-        { title: "Couple Time", label: "Bonding", icon: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z", color: "from-rose-500 to-pink-600" },
-        { title: "समय की कमी", label: "Time", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", color: "from-slate-500 to-slate-700" },
-        { title: "बहुत सारे टोकना", label: "Nagging", icon: "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z", color: "from-red-500 to-red-700" },
-        { title: "मन की बात", label: "Heart Talk", icon: "M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z", color: "from-purple-500 to-fuchsia-600" },
-        { title: "मोबाइल की लत", label: "Mobile", icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z", color: "from-cyan-500 to-blue-600" },
-        { title: "गुस्सा", label: "Anger", icon: "M13 10V3L4 14h7v7l9-11h-7z", color: "from-orange-600 to-red-600" },
-        { title: "अविश्वास", label: "Mistrust", icon: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z", color: "from-zinc-600 to-zinc-800" },
-        { title: "नजरिया", label: "Perspective", icon: "M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z", color: "from-teal-500 to-emerald-600" },
-        { title: "आर्थिक तनाव", label: "Money", icon: "M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3 1.343 3 3-1.343 3-3 3m0-12a9 9 0 110 18 9 9 0 010-18zm0 0V6m0 12v2", color: "from-green-600 to-teal-700" },
-        { title: "बाहरी हस्तक्षेप", label: "Interference", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z", color: "from-violet-500 to-purple-700" },
+        { title: "Unexpected Stress", label: "Tension", icon: "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z", color: "from-amber-500 to-orange-600" },
+        { title: "Lack of Communication", label: "No Talk", icon: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z", color: "from-blue-500 to-indigo-600" },
+        { title: "Quality Time Together", label: "Bonding", icon: "M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z", color: "from-rose-500 to-pink-600" },
+        { title: "Time Constraints", label: "Time", icon: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z", color: "from-slate-500 to-slate-700" },
+        { title: "Constant Nagging", label: "Nagging", icon: "M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z", color: "from-red-500 to-red-700" },
+        { title: "Unspoken Feelings", label: "Heart Talk", icon: "M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z", color: "from-purple-500 to-fuchsia-600" },
+        { title: "Mobile Addiction", label: "Mobile", icon: "M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z", color: "from-cyan-500 to-blue-600" },
+        { title: "Anger Issues", label: "Anger", icon: "M13 10V3L4 14h7v7l9-11h-7z", color: "from-orange-600 to-red-600" },
+        { title: "Trust Issues", label: "Mistrust", icon: "M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z", color: "from-zinc-600 to-zinc-800" },
+        { title: "Different Perspectives", label: "Perspective", icon: "M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z", color: "from-teal-500 to-emerald-600" },
+        { title: "Financial Stress", label: "Money", icon: "M12 8c-1.657 0-3 1.343-3 3s1.343 3 3 3 3 1.343 3 3-1.343 3-3 3m0-12a9 9 0 110 18 9 9 0 010-18zm0 0V6m0 12v2", color: "from-green-600 to-teal-700" },
+        { title: "External Interference", label: "Interference", icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z", color: "from-violet-500 to-purple-700" },
     ];
 
     const phases = [
         {
             number: "Phase 01",
             title: "Motivational Zoom",
-            description: "नियमित ज़ूम सेशन जो आपके दांपत्य को एक नई ऊर्जा और दिशा प्रदान करेंगे।",
+            description: "Regular Zoom sessions that will provide new energy and direction to your married life.",
             icon: "M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z",
             color: "text-blue-600",
             bgColor: "bg-blue-50",
@@ -31,7 +31,7 @@ const Humsafar: React.FC = () => {
         {
             number: "Phase 02",
             title: "Personal Guidance",
-            description: "विशेषज्ञों द्वारा व्यक्तिगत मार्गदर्शन, जहां आप अपनी समस्याओं का समाधान पा सकते हैं।",
+            description: "Personal guidance by experts, where you can find solutions to your problems.",
             icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
             color: "text-rose-600",
             bgColor: "bg-rose-50",
@@ -40,7 +40,7 @@ const Humsafar: React.FC = () => {
         {
             number: "Phase 03",
             title: "Practical Activities",
-            description: "ऐसी गतिविधियाँ जो आपके रिश्ते में संवाद और प्रेम के नए रंग भर देंगी।",
+            description: "Activities that will fill your relationship with new colors of communication and love.",
             icon: "M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z M21 12a9 9 0 11-18 0 9 9 0 0118 0z",
             color: "text-emerald-600",
             bgColor: "bg-emerald-50",
@@ -49,7 +49,7 @@ const Humsafar: React.FC = () => {
         {
             number: "Phase 04",
             title: "Growth Scorecard",
-            description: "अपनी प्रगति को ट्रैक करें और देखें कैसे आपका रिश्ता हर दिन बेहतर हो रहा है।",
+            description: "Track your progress and see how your relationship is improving every day.",
             icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z",
             color: "text-amber-600",
             bgColor: "bg-amber-50",
@@ -91,18 +91,23 @@ const Humsafar: React.FC = () => {
 
                         <div className="relative z-30">
                             <h2 className="text-4xl md:text-7xl font-black text-slate-900 mb-2 tracking-tighter leading-tight">Hamsafar</h2>
-                            <p className="text-red-600 font-black text-sm md:text-2xl uppercase tracking-[0.2em] mb-8">दांपत्य जीवन समृद्धि एवं पारिवारिक सामंजस्य</p>
+                            <p className="text-red-600 font-black text-sm md:text-2xl uppercase tracking-[0.2em] mb-8">Marital Life Prosperity & Family Harmony</p>
 
                             <p className="text-slate-600 text-base md:text-2xl font-medium leading-relaxed max-w-3xl mx-auto mb-12 italic border-x-2 border-red-100 px-6 md:px-12">
-                                "रिश्ते भी चमकते हैं, परिवार खिलते हैं, <br className="hidden md:block" /> तो जीवन समृद्ध होता है।"
+                                "When relationships shine and families blossom, <br className="hidden md:block" /> life becomes truly prosperous."
                             </p>
 
                             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-                                <button className="w-full sm:w-auto bg-red-600 hover:bg-slate-900 text-white font-black px-12 md:px-16 py-5 md:py-6 rounded-3xl shadow-2xl shadow-red-200 transition-all transform hover:-translate-y-2 uppercase text-xs md:text-sm tracking-widest active:scale-95">
-                                    अभी पंजीकरण करें
-                                </button>
+                                <a
+                                    href="https://chat.whatsapp.com/ImmZNE2q4gn5XTai6woQZF"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full sm:w-auto bg-red-600 hover:bg-slate-900 text-white font-black px-12 md:px-16 py-5 md:py-6 rounded-3xl shadow-2xl shadow-red-200 transition-all transform hover:-translate-y-2 uppercase text-xs md:text-sm tracking-widest active:scale-95 flex items-center justify-center"
+                                >
+                                    Register Now
+                                </a>
                                 <button className="w-full sm:w-auto bg-slate-50 hover:bg-white text-slate-900 font-black px-12 md:px-16 py-5 md:py-6 rounded-3xl border-2 border-slate-100 transition-all uppercase text-xs md:text-sm tracking-widest active:scale-95">
-                                    अधिक जानकारी
+                                    Learn More
                                 </button>
                             </div>
                         </div>
@@ -122,8 +127,8 @@ const Humsafar: React.FC = () => {
                         <div className="max-w-2xl text-center md:text-left">
                             <span className="text-red-500 font-black tracking-[0.5em] text-[10px] md:text-xs uppercase mb-6 block">Healing Hub</span>
                             <h2 className="text-4xl md:text-7xl font-black text-white tracking-tighter leading-tight">
-                                चुनौतियां जिनका हम <br />
-                                <span className="text-red-600 italic font-serif">समाधान</span> करते हैं
+                                Challenges We <br />
+                                <span className="text-red-600 italic font-serif">Solve</span> Together
                             </h2>
                         </div>
                         <div className="flex-shrink-0">
@@ -166,7 +171,7 @@ const Humsafar: React.FC = () => {
                         </h2>
                         <div className="w-24 h-2 bg-red-600 mx-auto rounded-full mb-10"></div>
                         <p className="text-slate-500 text-xl md:text-3xl font-medium max-w-4xl mx-auto leading-relaxed italic">
-                            एक व्यवस्थित 12-महीनों की एक ऐसी यात्रा जो आपके दांपत्य को नई ऊंचाइयों पर ले जाएगी।
+                            A structured 12-month journey that will take your marriage to new heights.
                         </p>
                     </div>
 
@@ -253,9 +258,14 @@ const Humsafar: React.FC = () => {
                         <span className="text-red-600 italic font-serif">Beautiful</span> Journey
                     </h2>
                     <div className="flex flex-col md:flex-row items-center justify-center gap-8 mb-20">
-                        <Link to="/contact" className="w-full md:w-auto bg-slate-900 text-white font-black px-16 py-6 md:py-8 rounded-[40px] hover:bg-red-600 transition-all transform hover:-translate-y-3 uppercase text-sm md:text-lg tracking-[0.3em] inline-block active:scale-95 shadow-3xl">
+                        <a
+                            href="https://chat.whatsapp.com/ImmZNE2q4gn5XTai6woQZF"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full md:w-auto bg-slate-900 text-white font-black px-16 py-6 md:py-8 rounded-[40px] hover:bg-red-600 transition-all transform hover:-translate-y-3 uppercase text-sm md:text-lg tracking-[0.3em] inline-block active:scale-95 shadow-3xl flex items-center justify-center"
+                        >
                             Register Now
-                        </Link>
+                        </a>
                         <div className="flex items-center gap-6 p-4 bg-slate-50 rounded-[40px] px-10">
                             <div className="flex -space-x-4">
                                 {[1, 2, 3].map(i => (

@@ -86,7 +86,7 @@ const ShikshaPariyojana = () => {
             {/* Hero Header */}
             <div className="relative bg-[#1e293b] py-8 md:py-16 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-amber-600/20 to-orange-600/20 opacity-40"></div>
-                <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
                     <nav className="flex items-center space-x-2 text-white/60 text-[10px] md:text-sm mb-6 md:mb-8 font-bold tracking-widest uppercase">
                         <Link to="/" className="hover:text-white transition-colors">Home</Link>
                         <span>/</span>
@@ -102,7 +102,7 @@ const ShikshaPariyojana = () => {
             </div>
 
             {/* Intro Section */}
-            <section className="py-12 md:py-20 max-w-7xl mx-auto px-6 md:px-12">
+            <section className="py-10 md:py-16 max-w-[1600px] mx-auto px-6 md:px-12">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
                     <div className="space-y-6 md:space-y-8">
                         <div className="inline-flex items-center space-x-4 px-5 py-2.5 md:px-6 md:py-3 bg-amber-600/10 rounded-2xl border border-amber-600/20">
@@ -133,7 +133,7 @@ const ShikshaPariyojana = () => {
 
             {/* Milestones Section */}
             <section className="py-12 md:py-20 bg-amber-50">
-                <div className="max-w-7xl mx-auto px-6 md:px-12">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12">
                     <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter mb-12 md:mb-16">
                         Historic <span className="text-amber-600 italic font-serif">Milestones</span>
                     </h2>
@@ -152,7 +152,7 @@ const ShikshaPariyojana = () => {
             </section>
 
             {/* Courses Section */}
-            <section className="py-12 md:py-24 max-w-7xl mx-auto px-6 md:px-12">
+            <section className="py-10 md:py-16 max-w-[1600px] mx-auto px-6 md:px-12">
                 <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter mb-12 md:mb-16">
                     Course <span className="text-amber-600 italic font-serif">Structure</span>
                 </h2>
@@ -200,7 +200,7 @@ const ShikshaPariyojana = () => {
 
             {/* Specialized Programs */}
             <section className="py-12 md:py-24 bg-slate-900 text-white">
-                <div className="max-w-7xl mx-auto px-6 md:px-12">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12">
                     <h2 className="text-3xl md:text-5xl font-black tracking-tighter mb-12 md:mb-16">
                         Innovative <span className="text-amber-500 italic font-serif">Learning</span>
                     </h2>
@@ -219,7 +219,7 @@ const ShikshaPariyojana = () => {
             </section>
 
             {/* Info Footer */}
-            <section className="py-12 md:py-20 max-w-7xl mx-auto px-6 md:px-12">
+            <section className="py-10 md:py-16 max-w-[1600px] mx-auto px-6 md:px-12">
                 <div className="bg-amber-100 rounded-3xl md:rounded-[48px] p-8 md:p-12 border border-amber-200">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
                         <div className="space-y-4">

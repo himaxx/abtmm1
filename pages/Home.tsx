@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import AchievementsSection from '../components/AchievementsSection';
-import ActivitiesSection from '../components/ActivitiesSection';
+import AchievementsEngagementsSection from '../components/AchievementsEngagementsSection';
+import MediaSection from '../components/MediaSection';
 
 const HeroSlider = () => {
   const [currentSlide, setCurrentSlide] = React.useState(0);
@@ -148,64 +148,81 @@ const HeroSlider = () => {
 };
 
 const FeatureCards = () => (
-  <section className="max-w-7xl mx-auto px-6 md:px-12 py-24 md:py-32 relative z-20">
-    <div className="text-center mb-16 md:mb-20">
-      <span className="text-red-600 font-black tracking-[0.4em] text-[10px] md:text-[11px] uppercase mb-4 block">Quick Access</span>
-      <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter">Essential <span className="text-red-600 italic font-serif">Resources</span></h2>
+  <section className="max-w-[1600px] mx-auto px-6 md:px-12 py-12 md:py-16 relative z-20 overflow-hidden bg-white">
+    <div className="flex flex-col md:flex-row items-baseline justify-between mb-8 md:mb-10 gap-4 border-b border-slate-100 pb-8">
+      <div>
+        <span className="text-red-600 font-black tracking-[0.4em] text-[10px] uppercase mb-2 block">Direct Access</span>
+        <h2 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tighter uppercase">Essential <span className="text-red-700 italic font-serif lowercase">Resources</span></h2>
+      </div>
+      <p className="text-slate-400 font-medium text-sm max-w-xs">Quick links to our primary digital assets and community tools.</p>
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
       {[
         {
-          title: 'HEALING & COUNSELLING',
-          desc: 'Expert spiritual guidance and SEP programs for emotional well-being.',
-          image: '/CTA/Healing & Counselling.png',
-          color: 'from-indigo-600/90 to-blue-700/90',
-          icon: '🧘',
+          title: 'Healing & Counselling',
+          desc: 'Spiritual guidance for emotional well-being.',
+          icon: (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 11v4m-2-2h4" />
+            </svg>
+          ),
           path: '/activities/sep'
         },
         {
-          title: 'MAGAZINE NARILOK',
-          desc: 'Our monthly publication celebrating the spirit of womanhood and Jain values.',
-          image: '/CTA/narilok.png',
-          color: 'from-red-600/90 to-rose-700/90',
-          icon: '📖',
+          title: 'Magazine Narilok',
+          desc: 'Monthly publication of Jain values.',
+          icon: (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          ),
           path: '/downloads'
         },
         {
-          title: 'MEMBERS DIRECTORY',
-          desc: 'Connect with a global network of 75,000+ members and 500+ branches.',
-          image: "/CTA/Member's Directory.png",
-          color: 'from-emerald-600/90 to-teal-700/90',
-          icon: '👥',
+          title: 'Members Directory',
+          desc: 'Network of 75,000+ global members.',
+          icon: (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          ),
           path: '/about/directory'
         }
       ].map((card, idx) => (
-        <Link key={idx} to={card.path} className="group relative rounded-[40px] overflow-hidden shadow-2xl shadow-slate-200 aspect-[4/5] transform md:hover:-translate-y-4 transition-all duration-700">
-          {/* Background Image */}
-          <img src={card.image} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt={card.title} />
+        <Link
+          key={idx}
+          to={card.path}
+          className="group relative flex items-center p-8 bg-white hover:bg-slate-50 transition-all duration-500 border border-slate-100 -ml-px first:ml-0 overflow-hidden"
+        >
+          {/* Minimal Content */}
+          <div className="relative z-10 flex items-center gap-6 w-full">
+            <div className="w-14 h-14 flex items-center justify-center bg-slate-50 rounded-2xl group-hover:bg-red-600 text-slate-400 group-hover:text-white group-hover:shadow-xl group-hover:shadow-red-200 transition-all duration-500 border border-slate-100 group-hover:border-red-600 relative overflow-hidden">
+              <div className="relative z-10 scale-110">{card.icon}</div>
+              {/* Subtle background icon reveal */}
+              <div className="absolute inset-0 opacity-0 group-hover:opacity-10 scale-150 rotate-12 transition-all duration-700">
+                {card.icon}
+              </div>
+            </div>
 
-          {/* Gradient Overlay */}
-          <div className={`absolute inset-0 bg-gradient-to-t ${card.color} opacity-90 transition-opacity duration-500`}></div>
+            <div className="flex-grow">
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1 group-hover:text-red-700 transition-colors">{card.title}</h3>
+              <p className="text-[14px] text-slate-900 font-bold leading-tight line-clamp-1">{card.desc}</p>
+            </div>
 
-          {/* Content */}
-          <div className="absolute inset-0 p-10 flex flex-col justify-end text-white">
-            <div className="text-4xl mb-6 transform group-hover:-translate-y-2 transition-transform duration-500">{card.icon}</div>
-            <h3 className="text-2xl font-black mb-4 tracking-tight leading-tight uppercase">{card.title}</h3>
-            <p className="text-white/80 font-medium text-sm leading-relaxed mb-8 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
-              {card.desc}
-            </p>
-            <div className="flex items-center gap-3 text-[11px] font-black uppercase tracking-[0.25em]">
-              Explore Section
-              <div className="w-8 h-px bg-white/50 group-hover:w-16 transition-all duration-500"></div>
+            <div className="shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-4 group-hover:translate-x-0">
+              <svg className="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
             </div>
           </div>
 
-          {/* Decorative Ring */}
-          <div className="absolute top-8 right-8 w-16 h-16 border border-white/20 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700">
-            <svg className="w-6 h-6 transform -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </div>
+          {/* Hover Progress Bar */}
+          <div className="absolute bottom-0 left-0 h-1 bg-red-600 w-0 group-hover:w-full transition-all duration-700"></div>
         </Link>
       ))}
     </div>
@@ -213,8 +230,8 @@ const FeatureCards = () => (
 );
 
 const AboutSection = () => (
-  <section className="py-16 md:py-32 bg-white overflow-hidden relative">
-    <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+  <section className="py-12 md:py-20 bg-white overflow-hidden relative">
+    <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
       {/* Centered Intro Branding */}
       <div className="text-center max-w-4xl mx-auto mb-16 md:mb-20 animate-fade-in">
         <span className="text-red-600 font-black tracking-[0.3em] text-[10px] md:text-[11px] uppercase mb-4 block">
@@ -224,9 +241,9 @@ const AboutSection = () => (
           Akhil Bhartiya <br className="hidden sm:block" />
           <span className="text-red-600 italic font-serif">Terapanth Mahila Mandal</span>
         </h2>
-        <div className="space-y-4 md:space-y-6 text-base md:text-xl text-slate-600 font-medium leading-relaxed">
+        <div className="space-y-4 md:space-y-6 text-base md:text-2xl text-slate-600 font-medium leading-relaxed">
           <p>
-            Akhil Bhartiya Terapanth Mahila Mandal (ABTMM) is a premier NGO working towards the upliftment and empowerment of ladies throughout India and Nepal. Rooted in the noble principles of Jain Terapanth, we serve under the divine directives of His Holiness Acharya Mahashramanji.
+            ABTMM was established in the year 1966 under the noble guidance of Acharya Sri Tulsi for the holistic development of women. Later, on 16th June 1982, this organisation was registered as an NGO (Non-Government Organisation) and has been operational under the present nomenclature - ABTMM.
           </p>
         </div>
       </div>
@@ -236,7 +253,7 @@ const AboutSection = () => (
         <div className="space-y-8 md:space-y-10 animate-fade-in-left">
           <div className="prose prose-base md:prose-lg text-slate-600 font-medium leading-relaxed">
             <p>
-              With more than <span className="text-slate-900 font-bold">500 branches</span> through India & Nepal and a family of <span className="text-slate-900 font-bold">75,000+ women</span>, our aim is to ensure every woman leads a life of dignity and self-identity. We achieve this through specialized training, self-help groups, and spiritual workshops.
+              With more than <span className="text-slate-900 font-bold">500 branches</span> through India & Nepal and a family of <span className="text-slate-900 font-bold">75,000+ women</span>, ABTMM is a premier NGO working towards the holistic development of women through specialized training and spiritual workshops.
             </p>
           </div>
 
@@ -249,8 +266,8 @@ const AboutSection = () => (
                 </div>
                 <div>
                   <h3 className="text-lg md:text-2xl font-black text-slate-900 mb-2 md:mb-3 uppercase tracking-tight">Vision:</h3>
-                  <p className="text-[14px] md:text-[15px] text-slate-500 font-medium leading-relaxed">
-                    ABTMM envisions a future where every Terapanthi woman is empowered with knowledge, skills, and confidence to strengthen her family and uplift society, rooted in the core Jain values of compassion and harmony.
+                  <p className="text-[14px] md:text-[15px] text-slate-500 font-medium leading-relaxed line-clamp-2">
+                    ABTMM envisions a future where every Terapanthi woman is empowered with knowledge and confidence to lead a life of dignity.
                   </p>
                 </div>
               </div>
@@ -264,13 +281,18 @@ const AboutSection = () => (
                 </div>
                 <div>
                   <h3 className="text-lg md:text-2xl font-black text-slate-900 mb-2 md:mb-3 uppercase tracking-tight">Mission:</h3>
-                  <p className="text-[14px] md:text-[15px] text-slate-500 font-medium leading-relaxed">
-                    To empower every woman through education, skill development, health awareness, and leadership—blending traditions with modernity for holistic social and spiritual growth.
+                  <p className="text-[14px] md:text-[15px] text-slate-500 font-medium leading-relaxed line-clamp-2">
+                    To empower every woman through education, skill development, and leadership, blending traditions with modernity.
                   </p>
                 </div>
               </div>
             </div>
           </div>
+
+          <Link to="/about/abtmm" className="inline-flex items-center gap-4 text-red-600 font-black uppercase tracking-[0.3em] text-[11px] group">
+            Explore Full History
+            <div className="w-12 h-px bg-red-600 group-hover:w-24 transition-all duration-500"></div>
+          </Link>
         </div>
 
         <div className="relative lg:sticky lg:top-32 animate-fade-in-right mt-8 lg:mt-0">
@@ -280,7 +302,7 @@ const AboutSection = () => (
             <div className="aspect-video sm:aspect-square bg-slate-50 rounded-[32px] md:rounded-[40px] overflow-hidden relative group/map">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500000!2d78.96288!3d22.593726!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30635ff06b92b791%3A0xd78c4fa1854213a6!2sIndia!5e0!3m2!1sen!2sin!4v1715400000000!5m2!1sen!2sin"
-                className="w-full h-full"
+                className="w-full h-full grayscale hover:grayscale-0 transition-all duration-1000"
                 style={{ border: 0 }}
                 allowFullScreen={true}
                 loading="lazy"
@@ -312,9 +334,9 @@ const Home = () => {
       <div className="relative z-10 bg-white">
         <AboutSection />
 
-        <div className="bg-slate-950 relative overflow-hidden">
+        <div className="bg-white relative overflow-hidden">
           {/* Subtle transition divider */}
-          <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-white to-transparent z-20"></div>
+          <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-b from-white to-white z-20"></div>
 
           <div
             style={{
@@ -322,11 +344,11 @@ const Home = () => {
               transition: 'transform 0.1s linear'
             }}
           >
-            <AchievementsSection />
+            <AchievementsEngagementsSection />
           </div>
         </div>
 
-        <ActivitiesSection />
+        <MediaSection />
 
         {/* Feature Cards at the bottom */}
         <FeatureCards />

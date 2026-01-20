@@ -108,7 +108,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   return (
     <div className="flex flex-col min-h-screen">
       <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg' : 'bg-white'}`}>
-        <div className="max-w-[1440px] mx-auto px-4 md:px-12 flex justify-between items-center h-20 md:h-24">
+        <div className="max-w-[1600px] mx-auto px-4 md:px-12 flex justify-between items-center h-16 md:h-20">
           <Link to="/" className="flex items-center group">
             <img src="/abtmm logo.png" alt="ABTMM Logo" className="h-14 md:h-16 group-hover:scale-105 transition-transform" />
           </Link>
@@ -136,15 +136,38 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 <div className="absolute bottom-0 left-0 w-full h-[3px] bg-red-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 rounded-full" />
 
                 {item.subItems && (
-                  <div className="dropdown-animate absolute top-full left-1/2 -translate-x-1/2 w-64 bg-white shadow-2xl py-3 z-50 overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 border-t-2 border-red-600">
+                  <div className="dropdown-animate absolute top-full left-1/2 -translate-x-1/2 w-72 bg-white shadow-2xl py-3 z-50 overflow-visible opacity-0 invisible group-hover:opacity-100 group-hover:visible translate-y-2 group-hover:translate-y-0 transition-all duration-300 border-t-2 border-red-600">
                     {item.subItems.map((sub, sIdx) => (
-                      <Link
-                        key={sIdx}
-                        to={sub.path}
-                        className="block px-6 py-3 text-[13px] font-bold text-[#4B5563] hover:text-red-700 hover:bg-slate-50 transition-colors"
-                      >
-                        {sub.title}
-                      </Link>
+                      <div key={sIdx} className="relative group/sub">
+                        {sub.subItems ? (
+                          <>
+                            <div className="flex items-center justify-between px-6 py-3 text-[13px] font-bold text-[#4B5563] cursor-default hover:bg-slate-50 transition-colors">
+                              <span>{sub.title}</span>
+                              <svg className="w-3.5 h-3.5 -rotate-90 text-slate-300 group-hover/sub:text-red-700 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7" />
+                              </svg>
+                            </div>
+                            <div className="absolute left-full top-[-12px] w-64 bg-white shadow-2xl py-3 z-50 border-t-2 border-red-600 opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible translate-x-1 group-hover/sub:translate-x-0 transition-all duration-300">
+                              {sub.subItems.map((g, gIdx) => (
+                                <Link
+                                  key={gIdx}
+                                  to={g.path}
+                                  className="block px-6 py-3 text-[13px] font-bold text-[#4B5563] hover:text-red-700 hover:bg-slate-50 transition-colors"
+                                >
+                                  {g.title}
+                                </Link>
+                              ))}
+                            </div>
+                          </>
+                        ) : (
+                          <Link
+                            to={sub.path}
+                            className="block px-6 py-3 text-[13px] font-bold text-[#4B5563] hover:text-red-700 hover:bg-slate-50 transition-colors"
+                          >
+                            {sub.title}
+                          </Link>
+                        )}
+                      </div>
                     ))}
                   </div>
                 )}
@@ -169,94 +192,95 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         {children}
       </main>
 
-      <footer className="bg-[#0f172a] text-white pt-20 pb-10 overflow-hidden relative">
+      <footer className="bg-[#0f172a] text-white pt-12 pb-8 overflow-hidden relative">
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 via-orange-500 to-red-700"></div>
-        <div className="max-w-7xl mx-auto px-4 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 xl:gap-16">
-          <div className="space-y-8">
-            <div className="flex items-center space-x-4">
-              <img src="/abtmm logo.png" alt="Footer Logo" className="h-16 brightness-0 invert" />
-              <div className="h-10 w-[1px] bg-white/20"></div>
-              <p className="text-[14px] leading-tight font-serif italic text-white/70">"Stronger Women...<br />Stronger World"</p>
-            </div>
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 xl:gap-8">
 
-            <div className="space-y-6">
-              <h3 className="text-sm font-bold uppercase tracking-widest text-red-500">Contact National Office</h3>
-              <div className="space-y-4">
-                <div className="group">
-                  <p className="font-bold text-white text-base">Smt. Suman Nahata</p>
-                  <p className="text-white/40 text-[12px] uppercase font-semibold">National President</p>
-                  <a href="tel:9818854120" className="flex items-center mt-2 text-white/60 hover:text-red-400 transition-colors">
-                    <span className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center mr-3 group-hover:bg-red-500/20 transition-all">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
-                    </span>
-                    9818854120
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-base font-bold mb-8 relative inline-block">
-              Quick Navigation
-              <span className="absolute -bottom-2 left-0 w-8 h-1 bg-red-600 rounded-full"></span>
-            </h3>
-            <ul className="space-y-3 text-[14px] text-white/50">
-              {['About Us', 'Activities', 'Gallery', 'Downloads', 'Contact'].map(link => (
-                <li key={link}>
-                  <Link to={`/${link.toLowerCase().replace(' ', '-')}`} className="hover:text-white hover:translate-x-2 transition-all flex items-center">
-                    <span className="w-1.5 h-1.5 bg-red-600/40 rounded-full mr-3"></span>
-                    {link}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-base font-bold mb-8 relative inline-block">
-              Our Vision
-              <span className="absolute -bottom-2 left-0 w-8 h-1 bg-red-600 rounded-full"></span>
-            </h3>
-            <p className="text-white/50 text-[14px] leading-relaxed italic mb-8">
-              ABTMM aims to create a socially aware, spiritually grounded, and economically independent community of women who lead with integrity.
+          {/* Column 1: Branding (5 cols) */}
+          <div className="lg:col-span-5 space-y-6">
+            <Link to="/" className="inline-block group">
+              <img src="/abtmm logo.png" alt="Footer Logo" className="h-14 brightness-0 invert group-hover:scale-105 transition-transform duration-500" />
+            </Link>
+            <p className="text-[13px] leading-relaxed text-white/40 max-w-sm italic font-serif">
+              "Empowering women through knowledge, spirituality, and unity since 1966. A global movement for social awareness and spiritual growth."
             </p>
-            <div className="flex space-x-4">
-              {[1, 2, 3, 4].map(i => (
-                <a key={i} href="#" className="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center hover:bg-red-600 hover:-translate-y-1 transition-all duration-300">
-                  <span className="sr-only">Social Link</span>
-                  <div className="w-4 h-4 bg-current"></div>
+          </div>
+
+          {/* Column 2: Connect With Us (2 cols) */}
+          <div className="lg:col-span-2 space-y-6">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-red-500">Connect</h3>
+            <div className="flex flex-wrap gap-2.5">
+              {[
+                {
+                  name: 'YouTube',
+                  url: 'https://www.youtube.com/@akhilbhartiyaterapanthmahi3664',
+                  icon: <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
+                },
+                {
+                  name: 'Facebook',
+                  url: 'https://www.facebook.com/abtmm.jain?mibextid=wwXIfr',
+                  icon: <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.324v-21.35c0-.732-.593-1.325-1.324-1.325z" /></svg>
+                },
+                {
+                  name: 'Instagram',
+                  url: 'https://www.instagram.com/_abtmm_?igsh=a25wdncxdXVhZDIz&utm_source=qr',
+                  icon: <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.332 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.332-3.608-1.308-.975-.975-1.245-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.062-1.366.332-2.633 1.308-3.608.975-.975 2.242-1.245 3.608-1.308 1.266-.058-1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.337 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.337-.2 6.78-2.618 6.98-6.98.058-1.281.072-1.689.072-4.948s-.014-3.667-.072-4.947c-.2-4.338-2.617-6.78-6.98-6.98-1.28-.059-1.689-.073-4.948-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" /></svg>
+                },
+                {
+                  name: 'X',
+                  url: 'https://x.com/ABTMM2527',
+                  icon: <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.134l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+                },
+              ].map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-9 h-9 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center hover:bg-red-600 hover:border-red-600 hover:-translate-y-1 transition-all duration-500 group/social shadow-xl"
+                >
+                  <span className="sr-only">{social.name}</span>
+                  <div className="group-hover/social:scale-110 transition-transform">
+                    {social.icon}
+                  </div>
                 </a>
               ))}
             </div>
           </div>
 
-          <div>
-            <h3 className="text-base font-bold mb-8 relative inline-block">
-              Newsletter
-              <span className="absolute -bottom-2 left-0 w-8 h-1 bg-red-600 rounded-full"></span>
-            </h3>
-            <p className="text-[13px] text-white/50 mb-6 italic">Stay updated with our latest social initiatives and achievements.</p>
-            <form className="relative group">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="bg-white/5 border border-white/10 px-5 py-3.5 w-full text-sm rounded-xl focus:bg-white/10 focus:border-red-500 outline-none transition-all placeholder:text-white/20"
-              />
-              <button className="absolute right-2 top-2 bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded-lg transition-all text-[12px] font-bold shadow-lg shadow-red-900/40">
-                Join
-              </button>
-            </form>
+          {/* Column 3: Leadership Contacts (5 cols) */}
+          <div className="lg:col-span-5 space-y-6 text-right">
+            <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-red-500">National Leadership</h3>
+            <div className="flex flex-col sm:flex-row gap-4 justify-end">
+              {/* President */}
+              <div className="p-4 bg-white/5 border border-white/10 rounded-[16px] group hover:bg-white/10 transition-all duration-500 min-w-[200px]">
+                <p className="font-black text-white text-[14px] tracking-tight mb-0.5">Smt. Suman Nahata</p>
+                <p className="text-red-500 text-[8px] uppercase font-black tracking-widest mb-2">National President</p>
+                <a href="tel:9818854120" className="inline-flex items-center text-white/40 hover:text-white transition-colors text-[11px] font-medium justify-end">
+                  <svg className="w-3 h-3 mr-2 text-red-500/50" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+                  9818854120
+                </a>
+              </div>
+
+              {/* Secretary */}
+              <div className="p-4 bg-white/5 border border-white/10 rounded-[16px] group hover:bg-white/10 transition-all duration-500 min-w-[200px]">
+                <p className="font-black text-white text-[14px] tracking-tight mb-0.5">Smt. Rachana Hiran</p>
+                <p className="text-red-500 text-[8px] uppercase font-black tracking-widest mb-2">General Secretary</p>
+                <a href="tel:9821385587" className="inline-flex items-center text-white/40 hover:text-white transition-colors text-[11px] font-medium justify-end">
+                  <svg className="w-3 h-3 mr-2 text-red-500/50" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>
+                  9821385587
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 md:px-12 mt-20 pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[12px] text-white/30 font-medium tracking-tight">
-          <p>© 2025 ABTMM. Designed for the Stronger Woman.</p>
-          <div className="flex items-center space-x-6 mt-6 md:mt-0">
-            <div className="flex space-x-4">
-              <Link to="/privacy" className="hover:text-white transition-colors">Privacy</Link>
-              <Link to="/terms" className="hover:text-white transition-colors">Terms</Link>
-            </div>
+        {/* Bottom Bar */}
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 mt-12 pt-6 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-[10px] text-white/20 font-black uppercase tracking-[0.2em]">
+          <p>© 2025 ABTMM. All Rights Reserved.</p>
+          <div className="flex items-center space-x-6 mt-4 md:mt-0">
+            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </footer>

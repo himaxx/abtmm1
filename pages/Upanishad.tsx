@@ -22,47 +22,65 @@ const Upanishad: React.FC = () => {
                     <p className="text-rose-600 font-black text-sm md:text-2xl uppercase tracking-[0.4em] mb-12 italic font-serif">
                         Kanya Mandal Initiative
                     </p>
-                    <p className="text-xl md:text-3xl text-slate-600 font-medium leading-relaxed mb-16 max-w-2xl mx-auto">
-                        Intergenerational bonding initiative where girls visit elders to learn empathy, values, and the wisdom of our heritage.
+                    <p className="text-xl md:text-2xl text-slate-600 font-medium leading-relaxed mb-16 max-w-4xl mx-auto text-left">
+                        Upanishad is a Sanskrit word with a profound philosophical meaning—“to sit down near,” signifying the transmission of wisdom through close interaction. Drawing inspiration from this concept, the program was specially curated for Kanyamandal. Girls were encouraged to form groups and visit grandparents in their local areas, spending quality time with them. The initiative aimed to alleviate the loneliness experienced by elders while enabling the girls to learn values such as empathy, respect, and compassion through meaningful intergenerational engagement. These visits became moments of shared stories, laughter, and understanding.
                     </p>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
-                        <div className="p-10 bg-white rounded-3xl shadow-xl border border-rose-100 transform -rotate-2 hover:rotate-0 transition-all">
-                            <p className="text-4xl mb-4 text-center">🍵</p>
-                            <h3 className="font-black text-slate-900 uppercase tracking-tight mb-2">Tea & Talk</h3>
-                            <p className="text-slate-500 text-sm font-medium">Stories and wisdom shared over tea with community elders.</p>
-                        </div>
-                        <div className="p-10 bg-white rounded-3xl shadow-xl border border-rose-100 transform rotate-1 hover:rotate-0 transition-all">
-                            <p className="text-4xl mb-4 text-center">📜</p>
-                            <h3 className="font-black text-slate-900 uppercase tracking-tight mb-2">Living History</h3>
-                            <p className="text-slate-500 text-sm font-medium">Preserving family and community traditions through interaction.</p>
-                        </div>
-                        <div className="p-10 bg-white rounded-3xl shadow-xl border border-rose-100 transform -rotate-1 hover:rotate-0 transition-all">
-                            <p className="text-4xl mb-4 text-center">🤝</p>
-                            <h3 className="font-black text-slate-900 uppercase tracking-tight mb-2">Mutual Respect</h3>
-                            <p className="text-slate-500 text-sm font-medium">Building bridges of understanding between generations.</p>
+
+                    {/* Interactive Polaroid Image Stack */}
+                    <div className="relative py-20 px-4 md:px-0">
+                        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
+                            {[
+                                { src: "/activities/upanishad/WhatsApp Image 2026-01-20 at 10.31.17 AM (1).jpeg", rotate: "-rotate-2", caption: "Moments of connection" },
+                                { src: "/activities/upanishad/WhatsApp Image 2026-01-20 at 10.31.17 AM.jpeg", rotate: "rotate-3", caption: "Sharing stories" },
+                                { src: "/activities/upanishad/WhatsApp Image 2026-01-20 at 10.31.18 AM.jpeg", rotate: "-rotate-1", caption: "Intergenerational bonding" },
+                            ].map((img, i) => (
+                                <div
+                                    key={i}
+                                    className={`bg-white p-4 shadow-2xl rounded-sm border border-slate-100 transition-all duration-500 hover:scale-105 hover:rotate-0 hover:z-20 cursor-pointer ${img.rotate} group`}
+                                >
+                                    <div className="relative aspect-[4/5] w-full md:w-80 overflow-hidden bg-slate-50">
+                                        <img src={img.src} alt={img.caption || "Program Photo"} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                                        <div className="absolute inset-0 bg-rose-900/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                    <Link to="/contact" className="bg-rose-600 hover:bg-slate-900 text-white font-black px-16 py-6 md:py-8 rounded-full shadow-2xl transition-all transform hover:-translate-y-1 uppercase text-sm tracking-widest inline-block">
-                        Join the Kanya Mandal
-                    </Link>
+
+                    <div className="mt-20">
+                        <Link to="/contact" className="bg-rose-600 hover:bg-slate-900 text-white font-black px-16 py-6 md:py-8 rounded-full shadow-2xl transition-all transform hover:-translate-y-1 uppercase text-sm tracking-widest inline-block">
+                            Join the Kanya Mandal
+                        </Link>
+                    </div>
                 </div>
             </div>
 
             {/* Scale Section */}
-            <section className="py-24 md:py-40 bg-slate-900 text-white text-center">
-                <div className="max-w-4xl mx-auto px-6">
+            <section className="py-24 md:py-40 bg-slate-900 text-white text-center relative overflow-hidden">
+                {/* Decorative background image */}
+                <div className="absolute inset-0 opacity-10 pointer-events-none">
+                    <img src="/activities/upanishad/WhatsApp Image 2026-01-20 at 10.31.17 AM.jpeg" className="w-full h-full object-cover grayscale" alt="decoration" />
+                </div>
+
+                <div className="max-w-4xl mx-auto px-6 relative z-10">
                     <h2 className="text-4xl md:text-7xl font-black mb-12 tracking-tighter leading-tight">Preserving <br /><span className="text-rose-500 italic font-serif">Our Legacy</span></h2>
                     <p className="text-slate-400 text-xl md:text-2xl font-medium mb-16 max-w-2xl mx-auto leading-relaxed">
                         Every visit is a lesson in compassion. Thousands of our Kanya Mandal members participate in Upanishad, ensuring our values live on.
                     </p>
-                    <div className="grid grid-cols-2 gap-10">
-                        <div>
-                            <p className="text-5xl font-black text-rose-500">500+</p>
-                            <p className="font-bold uppercase tracking-widest text-[10px] text-slate-500">Elder Visits Monthly</p>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                        <div className="flex flex-col items-center group">
+                            <div className="w-20 h-20 bg-rose-500/10 border border-rose-500/20 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-rose-500 group-hover:scale-110">
+                                <svg className="w-10 h-10 text-rose-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
+                            </div>
+                            <p className="text-3xl md:text-5xl font-black text-rose-500">294+</p>
+                            <p className="font-bold uppercase tracking-widest text-[10px] md:text-xs text-slate-500 mt-2">Recorded Visits Across India & Nepal</p>
                         </div>
-                        <div>
-                            <p className="text-5xl font-black text-rose-500">10k+</p>
-                            <p className="font-bold uppercase tracking-widest text-[10px] text-slate-500">Active Participants</p>
+                        <div className="flex flex-col items-center group">
+                            <div className="w-20 h-20 bg-rose-500/10 border border-rose-500/20 rounded-2xl flex items-center justify-center mb-6 transition-all group-hover:bg-rose-500 group-hover:scale-110">
+                                <svg className="w-10 h-10 text-rose-500 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
+                            </div>
+                            <p className="text-3xl md:text-5xl font-black text-rose-500">Videos</p>
+                            <p className="font-bold uppercase tracking-widest text-[10px] md:text-xs text-slate-500 mt-2">Received from 25+ States</p>
                         </div>
                     </div>
                 </div>

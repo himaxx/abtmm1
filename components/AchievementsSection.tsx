@@ -3,75 +3,91 @@ import { ACHIEVEMENTS } from '../constants';
 import { Link } from 'react-router-dom';
 
 const AchievementsSection = () => {
-    return (
-        <section className="bg-slate-950 py-16 md:py-32 overflow-hidden relative">
-            {/* Ambient background elements */}
-            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-red-600/10 rounded-full blur-[120px] -mr-64 -mt-64"></div>
-            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-red-600/5 rounded-full blur-[120px] -ml-64 -mb-64"></div>
+    const scrollRef = React.useRef<HTMLDivElement>(null);
 
-            <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+    const scroll = (direction: 'left' | 'right') => {
+        if (scrollRef.current) {
+            const scrollAmount = 600;
+            scrollRef.current.scrollBy({
+                left: direction === 'left' ? -scrollAmount : scrollAmount,
+                behavior: 'smooth'
+            });
+        }
+    };
+
+    return (
+        <section className="bg-white py-12 md:py-16 overflow-hidden relative">
+            {/* Soft Ambient Lighting */}
+            <div className="absolute top-0 left-1/4 w-[800px] h-[800px] bg-red-50 rounded-full blur-[150px] -translate-y-1/2"></div>
+            <div className="absolute bottom-0 right-1/4 w-[800px] h-[800px] bg-slate-50 rounded-full blur-[150px] translate-y-1/2"></div>
+
+            <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
                 {/* Header content */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-16 gap-6 md:gap-8">
-                    <div className="max-w-2xl animate-fade-in-up">
-                        <span className="text-red-500 font-black tracking-[0.3em] text-[10px] md:text-[11px] uppercase mb-3 md:mb-4 block">Legacy of Excellence</span>
-                        <h2 className="text-3xl sm:text-4xl md:text-6xl font-black text-white tracking-tighter leading-tight">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 md:mb-10 gap-6">
+                    <div className="max-w-2xl">
+                        <span className="text-red-600 font-black tracking-[0.3em] text-[10px] md:text-[11px] uppercase mb-3 block">Legacy of Excellence</span>
+                        <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter leading-tight">
                             Past Achievements <br />
                             <span className="text-red-600 italic font-serif">& Milestones</span>
                         </h2>
                     </div>
-                    <Link to="/achievements" className="text-white/60 hover:text-white transition-colors flex items-center gap-2 font-bold uppercase text-[11px] md:text-[12px] tracking-widest group">
-                        View All Achievements
-                        <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                    </Link>
+
+                    <div className="flex items-center gap-6">
+                        {/* Navigation Controls */}
+                        <div className="hidden md:flex items-center gap-3">
+                            <button
+                                onClick={() => scroll('left')}
+                                className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-300"
+                                aria-label="Previous"
+                            >
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
+                                </svg>
+                            </button>
+                            <button
+                                onClick={() => scroll('right')}
+                                className="w-12 h-12 rounded-full border border-slate-200 flex items-center justify-center hover:bg-red-600 hover:border-red-600 hover:text-white transition-all duration-300"
+                                aria-label="Next"
+                            >
+                                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 5l7 7-7 7" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div className="h-10 w-px bg-slate-200 hidden md:block mx-2"></div>
+                        <Link to="/achievements" className="text-slate-400 hover:text-red-600 transition-colors flex items-center gap-2 font-bold uppercase text-[11px] tracking-widest group">
+                            View All
+                            <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </Link>
+                    </div>
                 </div>
 
-                {/* Categories scrollable container */}
-                <div className="flex overflow-x-auto pb-12 gap-6 md:gap-8 scroll-hide snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0">
+                <div
+                    ref={scrollRef}
+                    className="flex overflow-x-auto pb-8 gap-6 md:gap-8 scroll-hide snap-x snap-mandatory -mx-6 px-6 md:mx-0 md:px-0 scroll-smooth"
+                >
                     {ACHIEVEMENTS.map((item, idx) => (
-                        <div key={item.id} className="min-w-[300px] sm:min-w-[400px] md:min-w-[500px] snap-center">
+                        <div key={item.id} className="w-[300px] sm:w-[380px] md:w-[420px] flex-shrink-0 snap-center">
                             <Link to={item.path} className="block group">
-                                {/* Image Container - Now crystal clear */}
-                                <div className="relative aspect-video rounded-[32px] md:rounded-[48px] overflow-hidden bg-slate-900 border border-white/10 shadow-3xl transition-all duration-700 md:group-hover:-translate-y-2 group-hover:border-red-600/50">
+                                <div className="relative aspect-[16/11] rounded-[32px] md:rounded-[40px] overflow-hidden bg-white border border-slate-100 shadow-xl transition-all duration-700 group-hover:border-red-600/30">
                                     <img
                                         src={item.image}
                                         alt={item.title}
-                                        className="absolute inset-0 w-full h-full object-cover opacity-100 transition-transform duration-1000 group-hover:scale-110"
+                                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                                     />
-                                    {/* Subtle vignette for depth only at edges */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent"></div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
                                 </div>
 
-                                {/* Content moved below image for best visibility */}
-                                <div className="mt-8 px-4">
-                                    <div className="flex items-center gap-4 mb-3">
-                                        <span className="text-red-500 font-black text-[10px] md:text-[11px] uppercase tracking-[0.2em]">
-                                            {item.impact}
-                                        </span>
-                                        <div className="h-px flex-grow bg-white/10"></div>
+                                <div className="mt-6 px-4">
+                                    <div className="flex items-center gap-3 mb-2">
+                                        <span className="text-red-600 font-extrabold text-[10px] uppercase tracking-[0.2em]">{item.impact}</span>
+                                        <div className="h-px w-8 bg-slate-200"></div>
                                     </div>
-
-                                    <h3 className="text-2xl md:text-3xl font-black text-white mb-2 tracking-tighter group-hover:text-red-500 transition-all duration-500">
+                                    <h3 className="text-xl md:text-2xl font-black text-slate-900 tracking-tight group-hover:text-red-600 transition-colors duration-300">
                                         {item.title}
                                     </h3>
-
-                                    <div className="flex items-center gap-4">
-                                        <div className="flex items-center gap-2 text-white/30 text-[10px] uppercase font-black tracking-widest group-hover:text-white transition-colors">
-                                            View Project
-                                            <svg className="w-3 h-3 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                            </svg>
-                                        </div>
-                                        {item.pdfUrl && (
-                                            <div className="flex items-center gap-2 text-red-500 text-[10px] uppercase font-black tracking-widest">
-                                                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                                </svg>
-                                                PDF Attachment
-                                            </div>
-                                        )}
-                                    </div>
                                 </div>
                             </Link>
                         </div>
@@ -79,7 +95,6 @@ const AchievementsSection = () => {
                 </div>
             </div>
 
-            {/* Utility styles for hiding scrollbar */}
             <style dangerouslySetInnerHTML={{
                 __html: `
         .scroll-hide::-webkit-scrollbar { display: none; }

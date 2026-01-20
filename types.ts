@@ -23,6 +23,7 @@ export interface Activity {
   gallery?: string[];
   path: string;
 }
+
 export interface Achievement {
   id: string;
   title: string;
@@ -32,5 +33,7 @@ export interface Achievement {
   date?: string;
   gallery?: string[];
   path: string;
+  content?: string[];
+  stats?: { label: string; value: string; icon?: string }[];
   pdfUrl?: string;
 }

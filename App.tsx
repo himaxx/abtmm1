@@ -33,6 +33,7 @@ import JainScholar from './pages/JainScholar';
 import TattvaVigya from './pages/TattvaVigya';
 import SEP from './pages/SEP';
 import Upanishad from './pages/Upanishad';
+import SkillUp from './pages/SkillUp';
 
 // Placeholder components for other pages
 const UnderConstruction = ({ title }: { title: string }) => (
@@ -93,6 +94,7 @@ const App: React.FC = () => {
           <Route path="/activities/tattva-vigya" element={<TattvaVigya />} />
           <Route path="/activities/sep" element={<SEP />} />
           <Route path="/activities/upanishad" element={<Upanishad />} />
+          <Route path="/activities/skill-up" element={<SkillUp />} />
           <Route path="/activities/other" element={<UnderConstruction title="Other Activities" />} />
 
           <Route path="/courses" element={<UnderConstruction title="Courses" />} />

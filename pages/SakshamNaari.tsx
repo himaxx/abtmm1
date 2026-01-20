@@ -56,7 +56,7 @@ const SakshamNaari = () => {
             {/* Hero Header */}
             <div className="relative bg-[#1e293b] py-8 md:py-12 overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-red-600/20 to-indigo-600/20 opacity-40"></div>
-                <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
                     <nav className="flex items-center space-x-2 text-white/60 text-[10px] md:text-sm mb-6 md:mb-8 font-bold tracking-widest uppercase">
                         <Link to="/" className="hover:text-white transition-colors">Home</Link>
                         <span>/</span>
@@ -72,7 +72,7 @@ const SakshamNaari = () => {
             </div>
 
             {/* Intro Section */}
-            <section className="py-12 md:py-20 max-w-7xl mx-auto px-6 md:px-12">
+            <section className="py-10 md:py-16 max-w-[1600px] mx-auto px-6 md:px-12">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
                     <div className="space-y-6 md:space-y-8">
                         <div className="inline-flex items-center space-x-4 px-5 py-2.5 md:px-6 md:py-3 bg-red-600/10 rounded-2xl border border-red-600/20">
@@ -102,7 +102,7 @@ const SakshamNaari = () => {
             </section>
 
             {/* Programs Grid */}
-            <section className="py-12 md:py-20 max-w-7xl mx-auto px-6 md:px-12">
+            <section className="py-10 md:py-16 max-w-[1600px] mx-auto px-6 md:px-12">
                 <h2 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tighter mb-12 md:mb-16">
                     Key <span className="text-red-600 italic font-serif">Components</span>
                 </h2>
@@ -166,7 +166,7 @@ const SakshamNaari = () => {
 
             {/* CTA Section */}
             <section className="py-12 md:py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-6 md:px-12">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12">
                     <div className="bg-slate-900 rounded-[32px] md:rounded-[48px] p-10 md:p-20 text-center relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
                         <h2 className="text-3xl md:text-6xl font-black text-white mb-6 md:mb-8 tracking-tighter leading-tight relative z-10">

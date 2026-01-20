@@ -37,15 +37,20 @@ const AchievementDetail = () => {
                 </div>
             )}
 
-            <section className="relative h-[40vh] sm:h-[60vh] overflow-hidden">
-                <img src={achievement.image} alt={achievement.title} className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent"></div>
-                <div className="absolute bottom-8 md:bottom-16 left-0 right-0">
-                    <div className="max-w-7xl mx-auto px-6 md:px-12">
-                        <span className="px-4 md:px-5 py-1.5 md:py-2 bg-red-600 text-white text-[9px] md:text-[10px] font-black uppercase tracking-widest rounded-full mb-4 md:mb-6 inline-block">
-                            {achievement.impact}
-                        </span>
-                        <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter leading-tight drop-shadow-2xl">
+            <section className="relative h-[50vh] sm:h-[70vh] overflow-hidden group">
+                <img src={achievement.image} alt={achievement.title} className="w-full h-full object-cover transition-transform duration-[3000ms] group-hover:scale-110" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-8 md:p-20">
+                    <div className="max-w-7xl mx-auto">
+                        <div className="flex flex-wrap items-center gap-4 mb-6 md:mb-8 animate-fade-in-up">
+                            <span className="px-5 py-2 bg-red-600 text-white text-[10px] md:text-[12px] font-black uppercase tracking-[0.2em] rounded-full shadow-xl shadow-red-900/40">
+                                {achievement.impact}
+                            </span>
+                            <span className="px-5 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-[10px] md:text-[12px] font-black uppercase tracking-[0.2em] rounded-full">
+                                {achievement.date}
+                            </span>
+                        </div>
+                        <h1 className="text-4xl sm:text-6xl md:text-8xl font-black text-white tracking-tighter leading-[0.9] drop-shadow-2xl max-w-5xl group-hover:tracking-tight transition-all duration-700">
                             {achievement.pdfUrl ? (
                                 <a href={achievement.pdfUrl} target="_blank" rel="noopener noreferrer" className="hover:text-red-500 transition-colors">
                                     {achievement.title}
@@ -58,41 +63,69 @@ const AchievementDetail = () => {
                 </div>
             </section>
 
-            <section className="py-12 md:py-24 max-w-4xl mx-auto px-6">
-                <div className="prose prose-lg md:prose-xl prose-slate max-w-none">
+            <section className="py-12 md:py-24 max-w-5xl mx-auto px-6 relative">
+                {/* Background Pattern */}
+                <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` }}></div>
+
+                <div className="prose prose-lg md:prose-xl prose-slate max-w-none relative z-10">
                     <p className="text-xl md:text-2xl font-medium text-slate-900 leading-relaxed mb-8 md:mb-12 border-l-4 border-red-600 pl-6 md:pl-8 italic">
                         {achievement.description}
                     </p>
 
                     <div className="space-y-6 md:space-y-8 text-base md:text-lg text-slate-600 leading-relaxed">
-                        <p>This achievement represents a significant milestone in Akhil Bhartiya Terapanth Mahila Mandal's mission of spiritual upliftment and social progress.</p>
-                        <p>Under the guidance of the national leadership and with the support of thousands of dedicated members, this initiative showcased the power of collective action and disciplined service. Whether it was a spiritual gathering or a social welfare drive, the core focus remained on building a stronger community and fostering values rooted in the Terapanth tradition.</p>
+                        {achievement.content ? (
+                            achievement.content.map((para, i) => (
+                                <div key={i} className={para.includes('defining highlight') ? 'bg-red-50 border-l-4 border-red-600 p-8 my-10 rounded-r-3xl' : ''}>
+                                    <p className={para.includes('defining highlight') ? 'text-xl md:text-2xl font-black text-slate-900 leading-relaxed italic' : ''}>
+                                        {para}
+                                    </p>
+                                    {para.includes('defining highlight') && (
+                                        <div className="flex items-center gap-3 mt-4">
+                                            <div className="w-12 h-px bg-red-600"></div>
+                                            <span className="text-red-600 font-black uppercase tracking-[0.2em] text-[10px]">Historic Moment</span>
+                                        </div>
+                                    )}
+                                </div>
+                            ))
+                        ) : (
+                            <>
+                                <p>This achievement represents a significant milestone in Akhil Bhartiya Terapanth Mahila Mandal's mission of spiritual upliftment and social progress.</p>
+                                <p>Under the guidance of the national leadership and with the support of thousands of dedicated members, this initiative showcased the power of collective action and disciplined service. The core focus remained on building a stronger community and fostering values rooted in the Terapanth tradition.</p>
+                            </>
+                        )}
                     </div>
 
-                    <div className="mt-12 md:mt-20 p-8 md:p-12 bg-slate-50 rounded-[32px] md:rounded-[48px] border border-slate-100 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8">
-                        <div>
-                            <h4 className="text-[10px] md:text-sm font-black text-red-600 uppercase tracking-widest mb-1 md:mb-2">Impact Highlight</h4>
-                            <p className="text-2xl md:text-3xl font-black text-slate-900">{achievement.impact}</p>
+                    {achievement.stats && (
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8 my-16 md:my-24">
+                            {achievement.stats.map((stat, i) => (
+                                <div key={i} className="bg-slate-50 border border-slate-100 p-6 md:p-8 rounded-[32px] hover:shadow-xl transition-all duration-500 group">
+                                    <div className="text-3xl md:text-4xl mb-4 transform group-hover:scale-110 transition-transform">{stat.icon}</div>
+                                    <div className="text-2xl md:text-3xl font-black text-slate-900 mb-1 tracking-tighter">{stat.value}</div>
+                                    <div className="text-[10px] md:text-xs font-black text-red-600 uppercase tracking-widest">{stat.label}</div>
+                                </div>
+                            ))}
                         </div>
-                        {achievement.date && (
-                            <div>
-                                <h4 className="text-[10px] md:text-sm font-black text-red-600 uppercase tracking-widest mb-1 md:mb-2">Event Date</h4>
-                                <p className="text-2xl md:text-3xl font-black text-slate-900">{achievement.date}</p>
-                            </div>
-                        )}
-                        <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
+                    )}
+
+                    <div className="mt-12 md:mt-20 p-8 md:p-12 bg-red-600 rounded-[32px] md:rounded-[48px] shadow-2xl shadow-red-900/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 md:gap-8 overflow-hidden relative group">
+                        <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
+                        <div className="relative z-10">
+                            <h4 className="text-[10px] md:text-sm font-black text-white/70 uppercase tracking-widest mb-1 md:mb-2">Impact Highlight</h4>
+                            <p className="text-3xl md:text-4xl font-black text-white tracking-tighter">{achievement.impact}</p>
+                        </div>
+                        <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto relative z-10">
                             {achievement.pdfUrl && (
                                 <a
                                     href={achievement.pdfUrl}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="bg-slate-900 text-white font-black px-8 md:px-10 py-4 md:py-5 rounded-2xl hover:bg-slate-800 transition-all uppercase text-[12px] md:text-sm tracking-widest text-center flex items-center justify-center gap-2"
+                                    className="bg-white text-red-600 font-black px-8 md:px-10 py-4 md:py-5 rounded-2xl hover:bg-slate-50 transition-all uppercase text-[12px] md:text-sm tracking-widest text-center flex items-center justify-center gap-2"
                                 >
                                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                                     View Document
                                 </a>
                             )}
-                            <Link to="/contact" className="bg-red-600 text-white font-black px-8 md:px-10 py-4 md:py-5 rounded-2xl hover:bg-red-700 transition-all uppercase text-[12px] md:text-sm tracking-widest text-center">
+                            <Link to="/contact" className="bg-slate-950 text-white font-black px-8 md:px-10 py-4 md:py-5 rounded-2xl hover:bg-slate-900 transition-all uppercase text-[12px] md:text-sm tracking-widest text-center group-hover:scale-105 duration-300">
                                 Partner with us
                             </Link>
                         </div>

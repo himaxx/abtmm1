@@ -6,23 +6,24 @@ const Achievements = () => {
     return (
         <div className="bg-white">
             {/* Hero Section - Perfectly aligned to header */}
-            <section className="bg-slate-950 py-12 md:py-20 relative overflow-hidden mx-6 md:mx-12 rounded-[32px] md:rounded-[60px]">
+            {/* Hero Section - Perfectly aligned to header */}
+            <section className="bg-slate-50 py-12 md:py-20 relative overflow-hidden mx-6 md:mx-12 rounded-[32px] md:rounded-[60px] border border-slate-100">
                 <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-red-600/10 rounded-full blur-[100px] -mr-48 -mt-48"></div>
                 <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-red-600/5 rounded-full blur-[100px] -ml-32 -mb-32"></div>
 
                 <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 text-center animate-fade-in-up">
-                    <span className="text-red-500 font-black tracking-[0.5em] text-[10px] md:text-[11px] uppercase mb-4 block drop-shadow-2xl">Excellence in Action</span>
-                    <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-white tracking-tighter leading-tight mb-6">
+                    <span className="text-red-600 font-black tracking-[0.5em] text-[10px] md:text-[11px] uppercase mb-4 block drop-shadow-sm">Excellence in Action</span>
+                    <h1 className="text-3xl sm:text-5xl md:text-7xl font-black text-slate-900 tracking-tighter leading-tight mb-6">
                         Past <span className="text-red-600 italic font-serif">Milestones</span>
                     </h1>
-                    <p className="text-white/40 max-w-2xl mx-auto text-base md:text-xl font-medium leading-relaxed italic">
+                    <p className="text-slate-500 max-w-2xl mx-auto text-base md:text-xl font-medium leading-relaxed italic">
                         "We do not just dream of change; we create it through collective will and spiritual dedication."
                     </p>
                 </div>
             </section>
 
             {/* Stats Section - Compact spacing */}
-            <section className="bg-slate-50 py-10 md:py-16 rounded-[32px] md:rounded-[60px] mx-6 md:mx-12 mt-8 md:mt-12 overflow-hidden relative border border-slate-100 shadow-sm animate-fade-in">
+            <section className="bg-white py-10 md:py-16 rounded-[32px] md:rounded-[60px] mx-6 md:mx-12 mt-8 md:mt-12 overflow-hidden relative border border-slate-100 shadow-sm animate-fade-in">
                 <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center">
                         <div>
@@ -67,27 +68,23 @@ const Achievements = () => {
                                 <h2 className="text-2xl md:text-4xl font-black text-slate-900 tracking-tighter leading-tight uppercase group-hover:text-red-500 transition-all duration-500 mb-6">
                                     {item.title}
                                 </h2>
-                                <p className="text-slate-500 text-lg md:text-xl font-medium leading-relaxed mb-10 max-w-xl">
+                                <p className="text-slate-500 text-lg md:text-xl font-medium leading-relaxed mb-6 max-w-xl">
                                     {item.description}
                                 </p>
 
-                                <div className="flex flex-wrap gap-4">
-                                    <Link
-                                        to={item.path}
-                                        className="inline-flex items-center gap-4 text-slate-900 group/link"
-                                    >
-                                        <div className="w-14 h-14 rounded-full border-2 border-slate-100 flex items-center justify-center group-hover/link:bg-red-600 group-hover/link:border-red-600 transition-all duration-500">
-                                            <svg className="w-6 h-6 group-hover/link:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                                            </svg>
-                                        </div>
-                                        <div className="flex flex-col">
-                                            <span className="text-[10px] font-black uppercase tracking-[0.3em] text-red-600 mb-1">Explore</span>
-                                            <span className="text-sm font-black uppercase tracking-widest">Full Achievement Story</span>
-                                        </div>
-                                    </Link>
+                                {item.stats && (
+                                    <div className="grid grid-cols-2 gap-6 mb-8 mt-2">
+                                        {item.stats.slice(0, 4).map((stat, i) => (
+                                            <div key={i} className="group/stat">
+                                                <div className="text-2xl font-black text-slate-900 mb-0.5 tracking-tighter">{stat.value}</div>
+                                                <div className="text-[10px] font-black text-red-600 uppercase tracking-widest opacity-80">{stat.label}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
 
-                                    {item.pdfUrl && (
+                                {item.pdfUrl && (
+                                    <div className="flex flex-wrap gap-4">
                                         <a
                                             href={item.pdfUrl}
                                             target="_blank"
@@ -104,8 +101,8 @@ const Achievements = () => {
                                                 <span className="text-sm font-black uppercase tracking-widest">View Program PDF</span>
                                             </div>
                                         </a>
-                                    )}
-                                </div>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Subtle number indicator */}
